@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            max-width: 400px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 147px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #218838;
+        }
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 10px ;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .links {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Регистрация</h1>
+    
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('signup') }}">
+        <div>Имя:</div>
+        <input type="text" name="name">
+        
+        <div>Email:</div>
+        <input type="email" name="email">
+
+        <div>Пароль:</div>
+        <input type="password" name="password">
+        
+        <button type="submit" class="btn">Зарегистрироваться</button>
+    </form>
+
+    <div class="links">
+        Уже есть аккаунт? <a href="{{ url_for('login_page') }}">Войдите</a>
+    </div>
+</body>
+</html>

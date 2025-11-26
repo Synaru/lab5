@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход в систему</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            max-width: 400px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 195px; 
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .error {
+            color: #ff011bff;
+            background: #e9ccceff;
+            padding: 10px ;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .success {
+            color: #006f1aff;
+            background: #a6cfafff;
+            padding: 10px ;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .links {
+            text-align: center;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>Вход в систему</h1>
+    
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    
+    {% if success %}
+        <div class="success">{{ success }}</div>
+    {% endif %}
+    
+    <form method="POST" action="{{ url_for('login') }}">
+        <div>Email:</div>
+        <input type="email" name="email">
+        
+        <div>Пароль:</div>
+        <input type="password" name="password">
+        
+        <button type="submit" class="btn">Вход</button>
+    </form>
+    
+    <div class="links">
+        Нет аккаунта? <a href="{{ url_for('signup_page') }}">Зарегистрируйтесь</a>
+    </div>
+</body>
+</html>

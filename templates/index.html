@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Главная страница</title>
+    <meta charset="utf-8">
+    <style>
+        .logout-btn {
+            background: #ff0a23ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background: #451117ff;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Добро пожаловать, {{ user_name }}!</h1>
+        <h2>{{ lab_title }}</h2>
+        <p>{{ lab_description }}</p>
+    </div>
+    
+    <form action="{{ url_for('logout') }}" method="GET">
+        <button type="submit" class="logout-btn">Выход</button>
+    </form>
+</body>
+</html>
