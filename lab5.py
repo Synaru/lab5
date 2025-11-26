@@ -13,7 +13,7 @@ def db_connect():
         port="5432",
         database="LAB5",
         user="postgres",
-        password="garemka"
+        password="postgres"
     )
     cur = conn.cursor(cursor_factory=RealDictCursor)
     return conn, cur
